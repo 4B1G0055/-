@@ -651,7 +651,7 @@ function getDistanceText(store) {
 
 function getNavigationUrl(store) {
   const origin = `${CAMPUS_POINT.latitude},${CAMPUS_POINT.longitude}`;
-  const destination = `${store.latitude},${store.longitude}`;
+  const destination = `${store.name},台南市永康區,台灣`;
   return (
     "https://www.google.com/maps/dir/?api=1" +
     "&origin=" + encodeURIComponent(origin) +
