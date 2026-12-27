@@ -358,8 +358,8 @@ input[type="checkbox"] {
 }
 
 .favorite-btn.active {
-  color: #f08ba8;
-  border-color: #f08ba8;
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .status {
@@ -371,8 +371,8 @@ input[type="checkbox"] {
 }
 
 .status.open {
-  background: #d9f2e4;
-  color: #176a43;
+  background: var(--input);
+  color: var(--text);
 }
 
 .status.closed {
@@ -381,8 +381,8 @@ input[type="checkbox"] {
 }
 
 body.dark-mode .status.open {
-  background: #234b39;
-  color: #9be4ba;
+  background: var(--input);
+  color: var(--text);
 }
 
 body.dark-mode .status.closed {
@@ -1139,7 +1139,7 @@ body.dark-mode .leaflet-popup-close-button {
       <div class="theme-content" id="themeContent">
 
         <div class="theme-heading">
-          <strong>選擇喜歡的外觀</strong>
+          <strong>選擇外觀模式</strong>
           <button class="reset-btn" id="resetTheme">
             恢復預設
           </button>
@@ -1154,7 +1154,7 @@ body.dark-mode .leaflet-popup-close-button {
           </button>
         </div>
 
-        <div class="color-options" id="colorOptions"></div>
+        
         <div class="theme-note" id="themeNote"></div>
 
       </div>
@@ -1950,234 +1950,76 @@ setInterval(renderStores,60000);
    11. 主題系統
 ========================= */
 
-const themes = [
-  { name:"薄荷綠",light:"#16766f",dark:"#62c9bb" },
-  { name:"海洋藍",light:"#2878a5",dark:"#77bced" },
-  { name:"奶茶棕",light:"#a47750",dark:"#d6ae85" },
-  { name:"薰衣草紫",light:"#81709d",dark:"#b6a1e4" },
-  { name:"櫻花粉",light:"#d77b9a",dark:"#f3a5bf" },
-  { name:"活力橘",light:"#df843d",dark:"#f4aa69" },
-  { name:"森林綠",light:"#47734e",dark:"#91ca96" },
-  { name:"石墨灰",light:"#46515d",dark:"#b2c0cc" }
-];
-
-let themeMode = "dark";
-let themeIndex = 0;
-
-function hexToRgb(hex) {
-  const value = hex.replace("#","");
-
-  return {
-    r: parseInt(value.slice(0,2),16),
-    g: parseInt(value.slice(2,4),16),
-    b: parseInt(value.slice(4,6),16)
-  };
-}
-
-function mixColors(color1,color2,weight) {
-  const a = hexToRgb(color1);
-  const b = hexToRgb(color2);
-
-  const mix = (x,y) =>
-    Math.round(x * weight + y * (1 - weight));
-
-  const toHex = value =>
-    value.toString(16).padStart(2,"0");
-
-  return (
-    "#" +
-    toHex(mix(a.r,b.r)) +
-    toHex(mix(a.g,b.g)) +
-    toHex(mix(a.b,b.b))
-  );
-}
+// 僅保留深色與淺色兩種外觀
+let themeMode = "light";
 
 function saveTheme() {
   try {
-    localStorage.setItem(
-      "campusFoodAppearance",
-      JSON.stringify({
-        mode:themeMode,
-        index:themeIndex
-      })
-    );
+    localStorage.setItem("campusFoodAppearance", JSON.stringify({ mode: themeMode }));
   } catch (error) {}
 }
 
 function loadTheme() {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem("campusFoodAppearance")
-    );
-
-    if (
-      saved &&
-      ["light","dark"].includes(saved.mode) &&
-      Number.isInteger(saved.index) &&
-      saved.index >= 0 &&
-      saved.index < themes.length
-    ) {
+    const saved = JSON.parse(localStorage.getItem("campusFoodAppearance"));
+    if (saved && ["light", "dark"].includes(saved.mode)) {
       themeMode = saved.mode;
-      themeIndex = saved.index;
     }
   } catch (error) {}
 }
 
-function createColorOptions() {
-  const container =
-    document.getElementById("colorOptions");
-
-  container.innerHTML = "";
-
-  themes.forEach((theme,index) => {
-    const button = document.createElement("button");
-
-    button.className = "color-btn";
-    button.type = "button";
-    button.title = theme.name;
-    button.setAttribute("aria-label",theme.name);
-
-    if (index === themeIndex) {
-      button.classList.add("active");
-    }
-
-    const dot = document.createElement("span");
-    dot.className = "color-dot";
-
-    dot.style.background =
-      themeMode === "dark"
-        ? theme.dark
-        : theme.light;
-
-    button.appendChild(dot);
-
-    button.addEventListener("click",() => {
-      themeIndex = index;
-      applyTheme();
-    });
-
-    container.appendChild(button);
-  });
-}
-
 function applyTheme() {
-  const theme = themes[themeIndex];
   const dark = themeMode === "dark";
-  const accent = dark ? theme.dark : theme.light;
-  const rgb = hexToRgb(accent);
-
   const root = document.documentElement;
-
-  document.body.classList.toggle("dark-mode",dark);
-
-  root.style.setProperty("--accent",accent);
-
-  root.style.setProperty(
-    "--accent-rgb",
-    `${rgb.r},${rgb.g},${rgb.b}`
-  );
-
-  root.style.setProperty(
-    "--accent-text",
-    dark ? "#17201f" : "#ffffff"
-  );
-
-  if (dark) {
-    root.style.setProperty("--page","#15191d");
-
-    root.style.setProperty(
-      "--panel",
-      mixColors(accent,"#1b2025",.16)
-    );
-
-    root.style.setProperty(
-      "--card",
-      mixColors(accent,"#272d33",.13)
-    );
-
-    root.style.setProperty(
-      "--input",
-      mixColors(accent,"#30373d",.11)
-    );
-
-    root.style.setProperty(
-      "--border",
-      mixColors(accent,"#414950",.25)
-    );
-
-    root.style.setProperty("--text","#f1f4f6");
-    root.style.setProperty("--muted","#b3bec7");
-
-    root.style.setProperty(
-      "--shadow",
-      "0 6px 24px rgba(0,0,0,.20)"
-    );
-  } else {
-    root.style.setProperty(
-      "--page",
-      mixColors(accent,"#f7f9fa",.035)
-    );
-
-    root.style.setProperty(
-      "--panel",
-      mixColors(accent,"#ffffff",.10)
-    );
-
-    root.style.setProperty(
-      "--card",
-      mixColors(accent,"#ffffff",.035)
-    );
-
-    root.style.setProperty(
-      "--input",
-      mixColors(accent,"#f3f6f7",.12)
-    );
-
-    root.style.setProperty(
-      "--border",
-      mixColors(accent,"#e0e6e9",.20)
-    );
-
-    root.style.setProperty("--text","#1d2b30");
-    root.style.setProperty("--muted","#64747c");
-
-    root.style.setProperty(
-      "--shadow",
-      "0 5px 20px rgba(0,0,0,.06)"
-    );
-  }
-
-  document.getElementById("lightMode")
-    .classList.toggle("active",!dark);
-
-  document.getElementById("darkMode")
-    .classList.toggle("active",dark);
-
-  document.getElementById("themeNote").textContent =
-    `${dark ? "深色" : "淺色"}模式 · ${theme.name}`;
-
-  createColorOptions();
+  document.body.classList.toggle("dark-mode", dark);
+  const palette = dark ? {
+    "--accent": "#b8c4d0",
+    "--accent-rgb": "184,196,208",
+    "--accent-text": "#17202a",
+    "--page": "#15191d",
+    "--panel": "#20252b",
+    "--card": "#292f36",
+    "--input": "#333b44",
+    "--text": "#f1f4f6",
+    "--muted": "#b3bec7",
+    "--border": "#46515c",
+    "--shadow": "0 6px 24px rgba(0,0,0,.20)"
+  } : {
+    "--accent": "#465a70",
+    "--accent-rgb": "70,90,112",
+    "--accent-text": "#ffffff",
+    "--page": "#f5f6f8",
+    "--panel": "#ffffff",
+    "--card": "#ffffff",
+    "--input": "#f0f2f5",
+    "--text": "#202832",
+    "--muted": "#596674",
+    "--border": "#d8dde3",
+    "--shadow": "0 5px 20px rgba(0,0,0,.06)"
+  };
+  Object.entries(palette).forEach(([key, value]) => root.style.setProperty(key, value));
+  document.getElementById("lightMode").classList.toggle("active", !dark);
+  document.getElementById("darkMode").classList.toggle("active", dark);
+  document.getElementById("lightMode").setAttribute("aria-pressed", String(!dark));
+  document.getElementById("darkMode").setAttribute("aria-pressed", String(dark));
+  document.getElementById("themeNote").textContent = dark ? "目前：深色模式" : "目前：淺色模式";
   saveTheme();
 }
 
-document.getElementById("lightMode")
-  .addEventListener("click",() => {
-    themeMode = "light";
-    applyTheme();
-  });
+document.getElementById("lightMode").addEventListener("click", () => {
+  themeMode = "light";
+  applyTheme();
+});
 
-document.getElementById("darkMode")
-  .addEventListener("click",() => {
-    themeMode = "dark";
-    applyTheme();
-  });
+document.getElementById("darkMode").addEventListener("click", () => {
+  themeMode = "dark";
+  applyTheme();
+});
 
-document.getElementById("resetTheme")
-  .addEventListener("click",() => {
-    themeMode = "dark";
-    themeIndex = 0;
-    applyTheme();
-  });
+document.getElementById("resetTheme").addEventListener("click", () => {
+  themeMode = "light";
+  applyTheme();
+});
 
 /* =========================
    12. 外觀設定收合
