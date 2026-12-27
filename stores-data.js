@@ -1,4 +1,4 @@
-Window.storesData = [
+window.storesData = [
     {
         name: "肉肉控丼飯南台店",
         type: "日式丼飯",
