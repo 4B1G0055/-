@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -5,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>校園美食地圖</title>
 
-<!-- Leaflet CSS -->
 <link
   rel="stylesheet"
   href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -13,7 +13,6 @@
   crossorigin="anonymous"
 />
 
-<!-- Leaflet JavaScript -->
 <script
   src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
@@ -37,14 +36,20 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; height: 100%; }
+
 body {
   background: var(--page);
   color: var(--text);
   font-family: "Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif;
 }
+
 button, input, select { font: inherit; }
 button { cursor: pointer; }
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -82,7 +87,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   font-weight: 800;
   letter-spacing: 1.8px;
 }
+
 h1 { margin: 0; font-size: 26px; }
+
 .subtitle {
   margin: 8px 0 15px;
   color: var(--muted);
@@ -91,6 +98,7 @@ h1 { margin: 0; font-size: 26px; }
 }
 
 .search-box { position: relative; margin-bottom: 13px; }
+
 .search-icon {
   position: absolute;
   top: 50%;
@@ -99,6 +107,7 @@ h1 { margin: 0; font-size: 26px; }
   color: var(--muted);
   pointer-events: none;
 }
+
 .search-box input {
   width: 100%;
   padding: 12px 13px 12px 39px;
@@ -109,10 +118,18 @@ h1 { margin: 0; font-size: 26px; }
   outline: none;
   font-size: 13px;
 }
+
 .search-box input::placeholder { color: var(--muted); }
 
-.section-label { margin: 11px 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.section-label {
+  margin: 11px 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .categories { display: flex; flex-wrap: wrap; gap: 7px; }
+
 .chip {
   padding: 7px 11px;
   border: 1px solid var(--border);
@@ -121,7 +138,9 @@ h1 { margin: 0; font-size: 26px; }
   color: var(--text);
   font-size: 12px;
 }
+
 .chip:hover { border-color: var(--accent); }
+
 .chip.active {
   background: var(--accent);
   color: var(--accent-text);
@@ -129,8 +148,20 @@ h1 { margin: 0; font-size: 26px; }
   font-weight: 700;
 }
 
-.price-row { display: flex; align-items: center; gap: 9px; margin-top: 13px; }
-.price-row label { flex-shrink: 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.price-row label {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .price-row select {
   flex: 1;
   min-width: 0;
@@ -143,7 +174,13 @@ h1 { margin: 0; font-size: 26px; }
   font-size: 12px;
 }
 
-.action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 13px; }
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 13px;
+}
+
 .action-btn {
   padding: 11px 8px;
   border: 1px solid var(--border);
@@ -153,9 +190,20 @@ h1 { margin: 0; font-size: 26px; }
   font-size: 12px;
   font-weight: 700;
 }
+
 .action-btn:hover { border-color: var(--accent); }
-.action-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-.action-btn.active { background: rgba(var(--accent-rgb),.19); border-color: var(--accent); color: var(--accent); }
+
+.action-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.action-btn.active {
+  background: rgba(var(--accent-rgb),.19);
+  border-color: var(--accent);
+  color: var(--accent);
+}
 
 .filter-row {
   display: flex;
@@ -164,8 +212,20 @@ h1 { margin: 0; font-size: 26px; }
   gap: 10px;
   margin-top: 13px;
 }
-.filter-row label { display: flex; align-items: center; gap: 7px; font-size: 12px; }
-input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.filter-row label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
 .result-count { color: var(--muted); font-size: 12px; }
 
 .list-area {
@@ -175,6 +235,7 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent);
   overscroll-behavior: contain;
   padding: 14px;
 }
+
 .store-list { display: flex; flex-direction: column; gap: 11px; }
 
 .store-card {
@@ -187,15 +248,39 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent);
   cursor: pointer;
   transition: transform .2s, border-color .2s;
 }
-.store-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+.store-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
 .store-card.selected {
   border-color: var(--accent);
   background: linear-gradient(135deg, rgba(var(--accent-rgb),.16), transparent), var(--card);
 }
-.store-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+
+.store-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .store-name { font-size: 15px; font-weight: 700; line-height: 1.5; }
-.store-type { margin-top: 4px; color: var(--accent); font-size: 12px; }
-.card-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.store-type {
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .favorite-btn {
   display: flex;
   align-items: center;
@@ -208,14 +293,30 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent);
   color: var(--muted);
   font-size: 18px;
 }
+
 .favorite-btn.active { color: var(--accent); border-color: var(--accent); }
-.status { padding: 5px 7px; border-radius: 7px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+
+.status {
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .status.open { background: var(--input); color: var(--text); }
 .status.closed { background: #edf0f2; color: #68757e; }
+
 body.dark-mode .status.open { background: var(--input); color: var(--text); }
 body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
 
-.store-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.store-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+
 .meta-tag {
   padding: 5px 8px;
   border: 1px solid var(--border);
@@ -224,6 +325,7 @@ body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
   color: var(--muted);
   font-size: 11px;
 }
+
 .store-hours {
   margin-top: 11px;
   padding-top: 10px;
@@ -232,7 +334,9 @@ body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
   font-size: 12px;
   line-height: 1.6;
 }
+
 .card-bottom { display: flex; justify-content: flex-end; margin-top: 10px; }
+
 .nav-btn {
   display: inline-flex;
   align-items: center;
@@ -245,8 +349,16 @@ body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
   font-size: 12px;
   font-weight: 700;
 }
+
 .nav-btn:hover { background: rgba(var(--accent-rgb),.12); }
-.empty { padding: 45px 12px; color: var(--muted); text-align: center; font-size: 13px; line-height: 1.9; }
+
+.empty {
+  padding: 45px 12px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.9;
+}
 
 .random-result {
   display: none;
@@ -257,10 +369,24 @@ body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
   border-radius: 12px;
   background: var(--card);
 }
+
 .random-result.show { display: block; }
-.random-result-label { margin-bottom: 5px; color: var(--accent); font-size: 11px; font-weight: 800; }
+
+.random-result-label {
+  margin-bottom: 5px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+}
+
 .random-result-name { font-size: 15px; font-weight: 700; }
-.random-result-note { margin-top: 5px; color: var(--muted); font-size: 11px; }
+
+.random-result-note {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .random-close {
   position: absolute;
   top: 8px;
@@ -277,6 +403,7 @@ body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
   border-top: 1px solid var(--border);
   background: linear-gradient(135deg, rgba(var(--accent-rgb),.12), transparent), var(--panel);
 }
+
 .theme-toggle {
   display: flex;
   align-items: center;
@@ -290,13 +417,34 @@ body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
   font-size: 13px;
   font-weight: 700;
 }
+
 .theme-arrow { font-size: 20px; transition: transform .25s; }
 .theme-panel.expanded .theme-arrow { transform: rotate(180deg); }
-.theme-content { display: none; padding: 12px 4px 8px; border-top: 1px solid var(--border); }
+
+.theme-content {
+  display: none;
+  padding: 12px 4px 8px;
+  border-top: 1px solid var(--border);
+}
+
 .theme-panel.expanded .theme-content { display: block; }
-.theme-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+.theme-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
 .theme-heading strong { font-size: 13px; }
-.reset-btn { border: none; background: transparent; color: var(--muted); font-size: 12px; }
+
+.reset-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .mode-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -307,12 +455,33 @@ body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
   border-radius: 11px;
   background: var(--input);
 }
-.mode-btn { padding: 9px; border: none; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; }
-.mode-btn.active { background: var(--accent); color: var(--accent-text); font-weight: 700; }
-.theme-note { margin-top: 10px; color: var(--muted); text-align: center; font-size: 11px; }
+
+.mode-btn {
+  padding: 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.theme-note {
+  margin-top: 10px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+}
 
 .map-area { position: relative; min-width: 0; min-height: 0; }
+
 #map { width: 100%; height: 100%; background: var(--page); }
+
 .map-label {
   position: absolute;
   top: 18px;
@@ -332,7 +501,9 @@ body.dark-mode .status.closed { background: #394149; color: #c0c9d0; }
 body.dark-mode .leaflet-tile {
   filter: grayscale(75%) invert(92%) hue-rotate(180deg) brightness(78%) contrast(90%);
 }
+
 .theme-marker { border: none; background: transparent; }
+
 .theme-marker-pin {
   display: flex;
   align-items: center;
@@ -345,6 +516,7 @@ body.dark-mode .leaflet-tile {
   transform: rotate(-45deg);
   box-shadow: 0 4px 12px rgba(0,0,0,.35);
 }
+
 .theme-marker-pin::after {
   content: "";
   width: 9px;
@@ -352,11 +524,24 @@ body.dark-mode .leaflet-tile {
   border-radius: 50%;
   background: var(--accent-text);
 }
-.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--text); }
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--card);
+  color: var(--text);
+}
+
 .leaflet-popup-content-wrapper { border: 1px solid var(--border); }
+
 .popup-name { margin-bottom: 5px; font-size: 15px; font-weight: 700; }
 .popup-type { margin-bottom: 8px; color: var(--accent); font-size: 12px; }
-.popup-info { color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+.popup-info {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
 .popup-link {
   display: inline-block;
   margin-top: 9px;
@@ -365,8 +550,18 @@ body.dark-mode .leaflet-tile {
   font-weight: 700;
   text-decoration: none;
 }
-body.dark-mode .leaflet-control-zoom a { background: var(--card); color: var(--text); border-color: var(--border); }
-body.dark-mode .leaflet-control-attribution { background: rgba(25,29,34,.88); color: #c3cbd2; }
+
+body.dark-mode .leaflet-control-zoom a {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.dark-mode .leaflet-control-attribution {
+  background: rgba(25,29,34,.88);
+  color: #c3cbd2;
+}
+
 body.dark-mode .leaflet-control-attribution a { color: #a9d0ef; }
 body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
 
@@ -375,9 +570,24 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
 
 @media (max-width: 760px) {
   html, body { overflow: hidden; }
-  .app { display: block; position: relative; width: 100%; height: 100vh; height: 100dvh; }
-  .map-area { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .app {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .map-area {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   #map { width: 100%; height: 100%; }
+
   .sidebar {
     position: absolute;
     left: 0;
@@ -395,10 +605,15 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
     overflow: hidden;
     padding-bottom: env(safe-area-inset-bottom,0px);
   }
-  .sidebar.sheet-collapsed { height: calc(94px + env(safe-area-inset-bottom,0px)); }
+
+  .sidebar.sheet-collapsed {
+    height: calc(94px + env(safe-area-inset-bottom,0px));
+  }
+
   .sidebar.sheet-half { height: 75dvh; }
   .sidebar.sheet-expanded { height: 95dvh; }
   .sidebar.sheet-dragging { transition: none; }
+
   .mobile-sheet-header {
     display: flex;
     flex-shrink: 0;
@@ -413,17 +628,61 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
     touch-action: none;
     user-select: none;
   }
+
   .mobile-sheet-header:active { cursor: grabbing; }
-  .drag-handle { width: 43px; height: 5px; margin-bottom: 11px; border-radius: 99px; background: var(--muted); opacity: .65; }
-  .sheet-header-content { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; }
+
+  .drag-handle {
+    width: 43px;
+    height: 5px;
+    margin-bottom: 11px;
+    border-radius: 99px;
+    background: var(--muted);
+    opacity: .65;
+  }
+
+  .sheet-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+  }
+
   .sheet-title { font-size: 15px; font-weight: 800; }
-  .sheet-subtitle { margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+  .sheet-subtitle {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
   .sheet-expand-icon { color: var(--accent); font-size: 20px; }
-  .sidebar-top { padding: 12px 15px; max-height: 40%; overflow-y: auto; overscroll-behavior: contain; transition: max-height .25s ease, padding .25s ease, opacity .2s ease; }
-  .sidebar-top h1, .sidebar-top .eyebrow, .sidebar-top .subtitle { display: none; }
+
+  .sidebar-top {
+    padding: 12px 15px;
+    max-height: 40%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: max-height .25s ease, padding .25s ease, opacity .2s ease;
+  }
+
+  .sidebar-top h1,
+  .sidebar-top .eyebrow,
+  .sidebar-top .subtitle { display: none; }
+
   .sidebar-top .search-box { margin-bottom: 8px; }
   .sidebar-top .section-label { margin-top: 9px; }
-  .sidebar.filters-collapsed .sidebar-top { max-height: 0; padding-top: 0; padding-bottom: 0; border-bottom: 0; opacity: 0; overflow: hidden; pointer-events: none; }
+
+  .sidebar.filters-collapsed .sidebar-top {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
   .mobile-filter-toggle {
     display: flex;
     flex-shrink: 0;
@@ -439,14 +698,24 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
     font-weight: 700;
     text-align: left;
   }
+
   .sidebar.sheet-collapsed .mobile-filter-toggle { display: none; }
-  .list-area { flex: 1; min-height: 0; overflow-y: auto; padding: 11px 13px; }
+
+  .list-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 11px 13px;
+  }
+
   .store-card { padding: 16px; }
   .store-name { font-size: 16px; }
   .theme-panel { padding: 7px 14px; }
+
   .sidebar.sheet-collapsed .sidebar-top,
   .sidebar.sheet-collapsed .list-area,
   .sidebar.sheet-collapsed .theme-panel { display: none; }
+
   .map-label { top: 12px; right: 12px; font-size: 11px; }
   .leaflet-bottom { margin-bottom: 105px; }
   .leaflet-top { margin-top: 55px; }
@@ -457,6 +726,7 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
 <body>
 <div class="app">
   <aside class="sidebar sheet-half" id="sidebar">
+
     <div class="mobile-sheet-header" id="sheetHandle" role="button" tabindex="0" aria-label="展開或收合餐廳列表" aria-expanded="true">
       <div class="drag-handle"></div>
       <div class="sheet-header-content">
@@ -472,12 +742,15 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
       <div class="eyebrow">CAMPUS FOOD GUIDE</div>
       <h1>校園美食地圖</h1>
       <p class="subtitle">探索校園周邊美食，快速找到今天想吃的餐廳。</p>
+
       <div class="search-box">
         <span class="search-icon">⌕</span>
         <input id="searchInput" type="text" placeholder="搜尋店名或餐廳類型..." aria-label="搜尋餐廳">
       </div>
+
       <div class="section-label">餐廳分類</div>
       <div class="categories" id="categories"></div>
+
       <div class="price-row">
         <label for="priceFilter">💰 價格篩選</label>
         <select id="priceFilter">
@@ -488,10 +761,12 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
           <option value="unknown">價格未提供</option>
         </select>
       </div>
+
       <div class="action-row">
         <button class="action-btn primary" id="randomBtn" type="button">🎲 今天吃什麼？</button>
         <button class="action-btn" id="favoritesOnlyBtn" type="button" aria-pressed="false">♡ 我的收藏</button>
       </div>
+
       <div class="filter-row">
         <label><input type="checkbox" id="openOnly"> 只顯示營業中</label>
         <span class="result-count" id="resultCount"></span>
@@ -518,15 +793,18 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
         <span>🎨 外觀設定</span>
         <span class="theme-arrow">⌄</span>
       </button>
+
       <div class="theme-content" id="themeContent">
         <div class="theme-heading">
           <strong>選擇外觀模式</strong>
           <button class="reset-btn" id="resetTheme">恢復預設</button>
         </div>
+
         <div class="mode-switch">
           <button class="mode-btn" id="lightMode">☀️ 淺色模式</button>
           <button class="mode-btn" id="darkMode">🌙 深色模式</button>
         </div>
+
         <div class="theme-note" id="themeNote"></div>
       </div>
     </div>
@@ -538,13 +816,13 @@ body.dark-mode .leaflet-popup-close-button { color: #d7dfe5 !important; }
   </main>
 </div>
 
-<!-- 已移除重複的 Leaflet JS 引用，僅載入餐廳資料檔 -->
 <script src="stores-data.js"></script>
 
 <script>
+// 修正：統一使用 window 讀取餐廳資料
 const stores = Array.isArray(window.storesData)
   ? window.storesData
-  : (Array.isArray(Window?.storesData) ? Window.storesData : []);
+  : [];
 
 const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const CAMPUS_POINT = { latitude: 23.024, longitude: 120.226 };
@@ -552,23 +830,32 @@ const CAMPUS_POINT = { latitude: 23.024, longitude: 120.226 };
 let selectedCategory = "全部";
 let selectedStoreIndex = null;
 let favoritesOnly = false;
+
 const FAVORITES_KEY = "campusFoodFavorites";
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[char]);
 }
 
-// 改用店名作為收藏 ID，避免日後微調經緯度導致收藏失效
 function getStoreId(store) {
   return String(store.name ?? "").trim();
 }
 
 function getPrice(store) {
   const raw = store.price;
-  if (raw === undefined || raw === null || String(raw).trim() === "") return null;
+
+  if (raw === undefined || raw === null || String(raw).trim() === "") {
+    return null;
+  }
+
   const price = Number(raw);
+
   return Number.isFinite(price) && price >= 0 ? price : null;
 }
 
@@ -579,22 +866,38 @@ function getPriceText(store) {
 
 function toMinutes(time) {
   const parts = String(time).trim().split(":").map(Number);
+
   if (
-    parts.length !== 2 || !Number.isInteger(parts[0]) || !Number.isInteger(parts[1]) ||
-    parts[0] < 0 || parts[0] > 24 || parts[1] < 0 || parts[1] > 59 ||
+    parts.length !== 2 ||
+    !Number.isInteger(parts[0]) ||
+    !Number.isInteger(parts[1]) ||
+    parts[0] < 0 ||
+    parts[0] > 24 ||
+    parts[1] < 0 ||
+    parts[1] > 59 ||
     (parts[0] === 24 && parts[1] !== 0)
   ) return NaN;
+
   return parts[0] * 60 + parts[1];
 }
 
 function parseRanges(value) {
-  if (!value || String(value).trim().toLowerCase() === "closed") return [];
+  if (!value || String(value).trim().toLowerCase() === "closed") {
+    return [];
+  }
+
   return String(value).split(",").map(item => {
     const [startText, endText] = item.trim().split("-");
+
     if (!startText || !endText) return null;
+
     const start = toMinutes(startText);
     const end = toMinutes(endText);
-    if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+
+    if (!Number.isFinite(start) || !Number.isFinite(end)) {
+      return null;
+    }
+
     return { start, end };
   }).filter(Boolean);
 }
@@ -614,36 +917,53 @@ function isStoreOpen(store, now = new Date()) {
       if (current >= range.start) return true;
     }
   }
+
   for (const range of parseRanges(hours[yesterday])) {
     if (range.end < range.start && current < range.end) return true;
   }
+
   return false;
 }
 
 function getTodayHours(store) {
   const today = days[new Date().getDay()];
   const value = (store.opening_hours || {})[today];
-  if (!value || String(value).trim().toLowerCase() === "closed") return "今日公休";
+
+  if (!value || String(value).trim().toLowerCase() === "closed") {
+    return "今日公休";
+  }
+
   return String(value).replaceAll(",", "、");
 }
 
 function calculateDistance(lat1, lon1, lat2, lon2) {
   const R = 6371000;
   const toRad = degree => degree * Math.PI / 180;
+
   const dLat = toRad(lat2 - lat1);
   const dLon = toRad(lon2 - lon1);
+
   const a =
     Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    Math.cos(toRad(lat1)) *
+    Math.cos(toRad(lat2)) *
+    Math.sin(dLon / 2) ** 2;
+
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
 function getDistance(store) {
-  return calculateDistance(CAMPUS_POINT.latitude, CAMPUS_POINT.longitude, Number(store.latitude), Number(store.longitude));
+  return calculateDistance(
+    CAMPUS_POINT.latitude,
+    CAMPUS_POINT.longitude,
+    Number(store.latitude),
+    Number(store.longitude)
+  );
 }
 
 function getDistanceText(store) {
   const distance = getDistance(store);
+
   return distance < 1000
     ? `直線約 ${Math.round(distance)} 公尺`
     : `直線約 ${(distance / 1000).toFixed(1)} 公里`;
@@ -652,6 +972,7 @@ function getDistanceText(store) {
 function getNavigationUrl(store) {
   const origin = `${CAMPUS_POINT.latitude},${CAMPUS_POINT.longitude}`;
   const destination = `${store.name},台南市永康區,台灣`;
+
   return (
     "https://www.google.com/maps/dir/?api=1" +
     "&origin=" + encodeURIComponent(origin) +
@@ -660,29 +981,59 @@ function getNavigationUrl(store) {
   );
 }
 
+// 收藏功能
 let favorites = new Set();
+
 function loadFavorites() {
   try {
     const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY));
-    if (Array.isArray(saved)) favorites = new Set(saved);
-  } catch (error) { favorites = new Set(); }
+
+    if (Array.isArray(saved)) {
+      favorites = new Set(saved);
+    }
+  } catch (error) {
+    favorites = new Set();
+  }
 }
+
 function saveFavorites() {
-  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); } catch (error) {}
+  try {
+    localStorage.setItem(
+      FAVORITES_KEY,
+      JSON.stringify([...favorites])
+    );
+  } catch (error) {}
 }
-function isFavorite(store) { return favorites.has(getStoreId(store)); }
+
+function isFavorite(store) {
+  return favorites.has(getStoreId(store));
+}
+
 function toggleFavorite(store) {
   const id = getStoreId(store);
-  if (favorites.has(id)) favorites.delete(id);
-  else favorites.add(id);
+
+  if (favorites.has(id)) {
+    favorites.delete(id);
+  } else {
+    favorites.add(id);
+  }
+
   saveFavorites();
   renderStores();
 }
 
-const map = L.map("map").setView([CAMPUS_POINT.latitude, CAMPUS_POINT.longitude], 16);
+// 地圖初始化
+const map = L.map("map").setView(
+  [CAMPUS_POINT.latitude, CAMPUS_POINT.longitude],
+  16
+);
+
 L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-  { maxZoom: 19, attribution: "Tiles &copy; Esri" }
+  {
+    maxZoom: 19,
+    attribution: "Tiles &copy; Esri"
+  }
 ).addTo(map);
 
 const markerLayer = L.layerGroup().addTo(map);
@@ -691,16 +1042,29 @@ const markerMap = new Map();
 const validStores = stores
   .map((store, index) => ({ store, index }))
   .filter(({ store }) =>
-    store.latitude != null && store.longitude != null &&
-    store.latitude !== "" && store.longitude !== "" &&
-    Number.isFinite(Number(store.latitude)) && Number.isFinite(Number(store.longitude))
+    store.latitude != null &&
+    store.longitude != null &&
+    store.latitude !== "" &&
+    store.longitude !== "" &&
+    Number.isFinite(Number(store.latitude)) &&
+    Number.isFinite(Number(store.longitude))
   );
 
 if (validStores.length > 0) {
-  const bounds = L.latLngBounds(validStores.map(({ store }) => [Number(store.latitude), Number(store.longitude)]));
-  map.fitBounds(bounds, { padding: [55, 55], maxZoom: 16 });
+  const bounds = L.latLngBounds(
+    validStores.map(({ store }) => [
+      Number(store.latitude),
+      Number(store.longitude)
+    ])
+  );
+
+  map.fitBounds(bounds, {
+    padding: [55, 55],
+    maxZoom: 16
+  });
 }
 
+// 取得頁面元素
 const searchInput = document.getElementById("searchInput");
 const openOnly = document.getElementById("openOnly");
 const priceFilter = document.getElementById("priceFilter");
@@ -709,82 +1073,141 @@ const storeListEl = document.getElementById("storeList");
 const resultCountEl = document.getElementById("resultCount");
 const favoritesOnlyBtn = document.getElementById("favoritesOnlyBtn");
 
+// 分類功能
 function createCategories() {
-  const types = ["全部", ...new Set(stores.map(store => store.type).filter(Boolean))];
+  const types = [
+    "全部",
+    ...new Set(stores.map(store => store.type).filter(Boolean))
+  ];
+
   categoriesEl.innerHTML = "";
+
   types.forEach(type => {
     const button = document.createElement("button");
-    button.className = "chip" + (type === selectedCategory ? " active" : "");
+
+    button.className =
+      "chip" + (type === selectedCategory ? " active" : "");
+
     button.type = "button";
     button.textContent = type;
+
     button.addEventListener("click", () => {
       selectedCategory = type;
       createCategories();
       hideRandomResult();
       renderStores();
     });
+
     categoriesEl.appendChild(button);
   });
 }
 
+// 價格篩選
 function matchesPrice(store) {
   const filter = priceFilter.value;
   const price = getPrice(store);
+
   if (filter === "all") return true;
   if (filter === "unknown") return price === null;
   if (price === null) return false;
   if (filter === "low") return price <= 100;
   if (filter === "medium") return price > 100 && price <= 200;
   if (filter === "high") return price > 200;
+
   return true;
 }
 
+// 取得符合篩選條件的餐廳
 function getFilteredStores() {
   const keyword = searchInput.value.trim().toLowerCase();
+
   return validStores.filter(({ store }) => {
     const matchesSearch =
       String(store.name || "").toLowerCase().includes(keyword) ||
       String(store.type || "").toLowerCase().includes(keyword);
-    const matchesCategory = selectedCategory === "全部" || store.type === selectedCategory;
-    const matchesOpen = !openOnly.checked || isStoreOpen(store);
-    const matchesFavorite = !favoritesOnly || isFavorite(store);
-    return matchesSearch && matchesCategory && matchesOpen && matchesFavorite && matchesPrice(store);
+
+    const matchesCategory =
+      selectedCategory === "全部" ||
+      store.type === selectedCategory;
+
+    const matchesOpen =
+      !openOnly.checked || isStoreOpen(store);
+
+    const matchesFavorite =
+      !favoritesOnly || isFavorite(store);
+
+    return (
+      matchesSearch &&
+      matchesCategory &&
+      matchesOpen &&
+      matchesFavorite &&
+      matchesPrice(store)
+    );
   });
 }
 
+// 標示選中的餐廳
 function highlightStore(index) {
   selectedStoreIndex = index;
+
   document.querySelectorAll(".store-card").forEach(card => {
-    card.classList.toggle("selected", Number(card.dataset.index) === index);
+    card.classList.toggle(
+      "selected",
+      Number(card.dataset.index) === index
+    );
   });
 }
 
+// 點選餐廳卡片時移動地圖
 function focusStore(store, index) {
   const marker = markerMap.get(index);
+
   if (!marker) return;
+
   highlightStore(index);
-  if (isMobile()) setSheetState("collapsed");
+
+  if (isMobile()) {
+    setSheetState("collapsed");
+  }
+
   const pos = marker.getLatLng();
-  map.flyTo([pos.lat, pos.lng], Math.max(map.getZoom(), 17), { duration: .7 });
-  setTimeout(() => {
-    if (markerLayer.hasLayer(marker)) marker.openPopup();
-  }, 450);
+
+  map.flyTo(
+    [pos.lat, pos.lng],
+    Math.max(map.getZoom(), 17),
+    { duration: 0.7 }
+  );
+
+  map.once("moveend", () => {
+    if (markerLayer.hasLayer(marker)) {
+      marker.openPopup();
+    }
+  });
 }
 
+// 顯示餐廳
 function renderStores() {
   const filtered = getFilteredStores();
+
   storeListEl.innerHTML = "";
   markerLayer.clearLayers();
   markerMap.clear();
+
   resultCountEl.textContent = `${filtered.length} 間餐廳`;
   updateSheetSummary(filtered.length);
 
   if (filtered.length === 0) {
-    storeListEl.innerHTML = `<div class="empty">🔎<br>找不到符合條件的餐廳<br>試試其他分類、價格或取消篩選</div>`;
+    storeListEl.innerHTML = `
+      <div class="empty">
+        🔎<br>
+        找不到符合條件的餐廳<br>
+        試試其他分類、價格或取消篩選
+      </div>
+    `;
     return;
   }
 
-  // 防重疊：紀錄已使用的座標，若完全重疊則加上極小偏移
+  // 防止相同座標的標記完全重疊
   const coordCounts = new Map();
 
   filtered.forEach(({ store, index }) => {
@@ -794,26 +1217,37 @@ function renderStores() {
 
     const rawLat = Number(store.latitude);
     const rawLng = Number(store.longitude);
-    const key = `${rawLat.toFixed(6)},${rawLng.toFixed(6)}`;
+
+    const key =
+      `${rawLat.toFixed(6)},${rawLng.toFixed(6)}`;
+
     const count = coordCounts.get(key) || 0;
+
     coordCounts.set(key, count + 1);
+
     const offset = count * 0.00006;
     const angle = count * 2.1;
+
     const lat = rawLat + Math.sin(angle) * offset;
     const lng = rawLng + Math.cos(angle) * offset;
 
     const themeIcon = L.divIcon({
       className: "theme-marker",
       html: '<div class="theme-marker-pin"></div>',
-      iconSize: [30,36],
-      iconAnchor: [15,32],
-      popupAnchor: [0,-30]
+      iconSize: [30, 36],
+      iconAnchor: [15, 32],
+      popupAnchor: [0, -30]
     });
 
-    const marker = L.marker([lat, lng], { icon: themeIcon }).addTo(markerLayer);
+    const marker = L.marker(
+      [lat, lng],
+      { icon: themeIcon }
+    ).addTo(markerLayer);
+
     markerMap.set(index, marker);
 
     const navUrl = getNavigationUrl(store);
+
     marker.bindPopup(`
       <div style="min-width:190px">
         <div class="popup-name">${escapeHTML(store.name)}</div>
@@ -824,247 +1258,573 @@ function renderStores() {
           💰 ${escapeHTML(getPriceText(store))}<br>
           📍 ${escapeHTML(getDistanceText(store))}
         </div>
-        <a class="popup-link" href="${navUrl}" target="_blank" rel="noopener noreferrer">🧭 Google Maps 步行導航</a>
+        <a class="popup-link"
+          href="${navUrl}"
+          target="_blank"
+          rel="noopener noreferrer">
+          🧭 Google Maps 步行導航
+        </a>
       </div>
     `);
 
     const card = document.createElement("div");
-    card.className = "store-card" + (selectedStoreIndex === index ? " selected" : "");
+
+    card.className =
+      "store-card" +
+      (selectedStoreIndex === index ? " selected" : "");
+
     card.dataset.index = index;
     card.tabIndex = 0;
     card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `查看 ${store.name} 的地圖位置`);
+
+    card.setAttribute(
+      "aria-label",
+      `查看 ${store.name} 的地圖位置`
+    );
+
     card.innerHTML = `
       <div class="store-card-top">
         <div>
           <div class="store-name">${escapeHTML(store.name)}</div>
           <div class="store-type">${escapeHTML(store.type)}</div>
         </div>
+
         <div class="card-actions">
-          <span class="status ${open ? "open" : "closed"}">${statusText}</span>
-          <button class="favorite-btn ${favorite ? "active" : ""}" type="button"
+          <span class="status ${open ? "open" : "closed"}">
+            ${statusText}
+          </span>
+
+          <button
+            class="favorite-btn ${favorite ? "active" : ""}"
+            type="button"
             aria-label="${favorite ? "取消收藏" : "收藏"} ${escapeHTML(store.name)}"
-            aria-pressed="${favorite}">${favorite ? "♥" : "♡"}</button>
+            aria-pressed="${favorite}">
+            ${favorite ? "♥" : "♡"}
+          </button>
         </div>
       </div>
+
       <div class="store-meta">
-        <span class="meta-tag">💰 ${escapeHTML(getPriceText(store))}</span>
-        <span class="meta-tag">📍 ${escapeHTML(getDistanceText(store))}</span>
+        <span class="meta-tag">
+          💰 ${escapeHTML(getPriceText(store))}
+        </span>
+        <span class="meta-tag">
+          📍 ${escapeHTML(getDistanceText(store))}
+        </span>
       </div>
-      <div class="store-hours">🕒 今日：${escapeHTML(getTodayHours(store))}</div>
+
+      <div class="store-hours">
+        🕒 今日：${escapeHTML(getTodayHours(store))}
+      </div>
+
       <div class="card-bottom">
-        <a class="nav-btn" href="${navUrl}" target="_blank" rel="noopener noreferrer">🧭 步行導航</a>
+        <a
+          class="nav-btn"
+          href="${navUrl}"
+          target="_blank"
+          rel="noopener noreferrer">
+          🧭 步行導航
+        </a>
       </div>
     `;
 
     card.addEventListener("click", event => {
       if (event.target.closest("button,a")) return;
+
       focusStore(store, index);
     });
+
     card.addEventListener("keydown", event => {
-      if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+      if (
+        event.target === card &&
+        (event.key === "Enter" || event.key === " ")
+      ) {
         event.preventDefault();
         focusStore(store, index);
       }
     });
+
     card.querySelector(".favorite-btn").addEventListener("click", event => {
       event.stopPropagation();
       toggleFavorite(store);
     });
+
     marker.on("click", () => {
       highlightStore(index);
-      if (isMobile()) setSheetState("collapsed");
+
+      if (isMobile()) {
+        setSheetState("collapsed");
+      }
     });
 
     storeListEl.appendChild(card);
   });
 }
 
+// 骰子抽選功能
 const randomResult = document.getElementById("randomResult");
-function hideRandomResult() { randomResult.classList.remove("show"); }
+
+function hideRandomResult() {
+  randomResult.classList.remove("show");
+}
+
 function pickRandomStore() {
   const candidates = getFilteredStores();
+
   if (candidates.length === 0) {
-    document.getElementById("randomName").textContent = "目前沒有可以抽選的餐廳";
-    document.getElementById("randomNote").textContent = "請調整搜尋或篩選條件。";
+    document.getElementById("randomName").textContent =
+      "目前沒有可以抽選的餐廳";
+
+    document.getElementById("randomNote").textContent =
+      "請調整搜尋或篩選條件。";
+
     randomResult.classList.add("show");
     return;
   }
-  const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-  document.getElementById("randomName").textContent = chosen.store.name;
+
+  // 隨機抽選
+  const chosen = candidates[
+    Math.floor(Math.random() * candidates.length)
+  ];
+
+  document.getElementById("randomName").textContent =
+    chosen.store.name;
+
   document.getElementById("randomNote").textContent =
     `${chosen.store.type || "未分類"} · ${getPriceText(chosen.store)} · ${getDistanceText(chosen.store)}`;
+
   randomResult.classList.add("show");
-  document.getElementById("listArea").scrollTo({ top: 0, behavior: "smooth" });
+
+  document.getElementById("listArea").scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
   if (isMobile()) {
-    setSheetState("half");
-    map.flyTo([Number(chosen.store.latitude), Number(chosen.store.longitude)], 17, { duration: .7 });
+    // 手機版收起列表
+    setSheetState("collapsed");
+
+    // 標示選中的餐廳
     highlightStore(chosen.index);
+
+    // 註冊地圖移動完成事件
+    map.once("moveend", () => {
+      const marker = markerMap.get(chosen.index);
+
+      if (marker && markerLayer.hasLayer(marker)) {
+        marker.openPopup();
+      }
+    });
+
+    // 移動到抽中的餐廳
+    map.flyTo(
+      [
+        Number(chosen.store.latitude),
+        Number(chosen.store.longitude)
+      ],
+      17,
+      { duration: 0.7 }
+    );
+
   } else {
+    // 電腦版維持原本功能
     focusStore(chosen.store, chosen.index);
   }
 }
 
-document.getElementById("randomBtn").addEventListener("click", pickRandomStore);
-document.getElementById("randomClose").addEventListener("click", hideRandomResult);
-searchInput.addEventListener("input", () => { hideRandomResult(); renderStores(); });
-openOnly.addEventListener("change", () => { hideRandomResult(); renderStores(); });
-priceFilter.addEventListener("change", () => { hideRandomResult(); renderStores(); });
-favoritesOnlyBtn.addEventListener("click", () => {
-  favoritesOnly = !favoritesOnly;
-  favoritesOnlyBtn.classList.toggle("active", favoritesOnly);
-  favoritesOnlyBtn.setAttribute("aria-pressed", String(favoritesOnly));
-  favoritesOnlyBtn.textContent = favoritesOnly ? "♥ 只看收藏中" : "♡ 我的收藏";
+// 按鈕事件
+document.getElementById("randomBtn")
+  .addEventListener("click", pickRandomStore);
+
+document.getElementById("randomClose")
+  .addEventListener("click", hideRandomResult);
+
+searchInput.addEventListener("input", () => {
   hideRandomResult();
   renderStores();
 });
+
+openOnly.addEventListener("change", () => {
+  hideRandomResult();
+  renderStores();
+});
+
+priceFilter.addEventListener("change", () => {
+  hideRandomResult();
+  renderStores();
+});
+
+favoritesOnlyBtn.addEventListener("click", () => {
+  favoritesOnly = !favoritesOnly;
+
+  favoritesOnlyBtn.classList.toggle("active", favoritesOnly);
+
+  favoritesOnlyBtn.setAttribute(
+    "aria-pressed",
+    String(favoritesOnly)
+  );
+
+  favoritesOnlyBtn.textContent =
+    favoritesOnly ? "♥ 只看收藏中" : "♡ 我的收藏";
+
+  hideRandomResult();
+  renderStores();
+});
+
+// 每分鐘更新營業狀態
 setInterval(renderStores, 60000);
 
+// 外觀設定
 let themeMode = "light";
+
 function saveTheme() {
-  try { localStorage.setItem("campusFoodAppearance", JSON.stringify({ mode: themeMode })); } catch (error) {}
-}
-function loadTheme() {
   try {
-    const saved = JSON.parse(localStorage.getItem("campusFoodAppearance"));
-    if (saved && ["light", "dark"].includes(saved.mode)) themeMode = saved.mode;
+    localStorage.setItem(
+      "campusFoodAppearance",
+      JSON.stringify({ mode: themeMode })
+    );
   } catch (error) {}
 }
+
+function loadTheme() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("campusFoodAppearance")
+    );
+
+    if (saved && ["light", "dark"].includes(saved.mode)) {
+      themeMode = saved.mode;
+    }
+  } catch (error) {}
+}
+
 function applyTheme() {
   const dark = themeMode === "dark";
   const root = document.documentElement;
+
   document.body.classList.toggle("dark-mode", dark);
+
   const palette = dark ? {
-    "--accent": "#b8c4d0", "--accent-rgb": "184,196,208", "--accent-text": "#17202a",
-    "--page": "#15191d", "--panel": "#20252b", "--card": "#292f36", "--input": "#333b44",
-    "--text": "#f1f4f6", "--muted": "#b3bec7", "--border": "#46515c", "--shadow": "0 6px 24px rgba(0,0,0,.20)"
+    "--accent": "#b8c4d0",
+    "--accent-rgb": "184,196,208",
+    "--accent-text": "#17202a",
+    "--page": "#15191d",
+    "--panel": "#20252b",
+    "--card": "#292f36",
+    "--input": "#333b44",
+    "--text": "#f1f4f6",
+    "--muted": "#b3bec7",
+    "--border": "#46515c",
+    "--shadow": "0 6px 24px rgba(0,0,0,.20)"
   } : {
-    "--accent": "#465a70", "--accent-rgb": "70,90,112", "--accent-text": "#ffffff",
-    "--page": "#f5f6f8", "--panel": "#ffffff", "--card": "#ffffff", "--input": "#f0f2f5",
-    "--text": "#202832", "--muted": "#596674", "--border": "#d8dde3", "--shadow": "0 5px 20px rgba(0,0,0,.06)"
+    "--accent": "#465a70",
+    "--accent-rgb": "70,90,112",
+    "--accent-text": "#ffffff",
+    "--page": "#f5f6f8",
+    "--panel": "#ffffff",
+    "--card": "#ffffff",
+    "--input": "#f0f2f5",
+    "--text": "#202832",
+    "--muted": "#596674",
+    "--border": "#d8dde3",
+    "--shadow": "0 5px 20px rgba(0,0,0,.06)"
   };
-  Object.entries(palette).forEach(([k, v]) => root.style.setProperty(k, v));
-  document.getElementById("lightMode").classList.toggle("active", !dark);
-  document.getElementById("darkMode").classList.toggle("active", dark);
-  document.getElementById("lightMode").setAttribute("aria-pressed", String(!dark));
-  document.getElementById("darkMode").setAttribute("aria-pressed", String(dark));
-  document.getElementById("themeNote").textContent = dark ? "目前：深色模式" : "目前：淺色模式";
+
+  Object.entries(palette).forEach(([key, value]) => {
+    root.style.setProperty(key, value);
+  });
+
+  document.getElementById("lightMode")
+    .classList.toggle("active", !dark);
+
+  document.getElementById("darkMode")
+    .classList.toggle("active", dark);
+
+  document.getElementById("lightMode")
+    .setAttribute("aria-pressed", String(!dark));
+
+  document.getElementById("darkMode")
+    .setAttribute("aria-pressed", String(dark));
+
+  document.getElementById("themeNote").textContent =
+    dark ? "目前：深色模式" : "目前：淺色模式";
+
   saveTheme();
 }
-document.getElementById("lightMode").addEventListener("click", () => { themeMode = "light"; applyTheme(); });
-document.getElementById("darkMode").addEventListener("click", () => { themeMode = "dark"; applyTheme(); });
-document.getElementById("resetTheme").addEventListener("click", () => { themeMode = "light"; applyTheme(); });
 
-const themeToggle = document.getElementById("themeToggle");
-const themePanel = document.getElementById("themePanel");
-themeToggle.addEventListener("click", () => {
-  const expanded = themePanel.classList.toggle("expanded");
-  themeToggle.setAttribute("aria-expanded", String(expanded));
-  if (expanded && isMobile()) setSheetState("expanded");
+document.getElementById("lightMode").addEventListener("click", () => {
+  themeMode = "light";
+  applyTheme();
 });
 
+document.getElementById("darkMode").addEventListener("click", () => {
+  themeMode = "dark";
+  applyTheme();
+});
+
+document.getElementById("resetTheme").addEventListener("click", () => {
+  themeMode = "light";
+  applyTheme();
+});
+
+// 外觀面板
+const themeToggle = document.getElementById("themeToggle");
+const themePanel = document.getElementById("themePanel");
+
+themeToggle.addEventListener("click", () => {
+  const expanded = themePanel.classList.toggle("expanded");
+
+  themeToggle.setAttribute(
+    "aria-expanded",
+    String(expanded)
+  );
+
+  if (expanded && isMobile()) {
+    setSheetState("expanded");
+  }
+});
+
+// 手機版抽屜
 const sidebar = document.getElementById("sidebar");
 const sheetHandle = document.getElementById("sheetHandle");
 const sheetSummary = document.getElementById("sheetSummary");
 const sheetIcon = document.getElementById("sheetIcon");
+
 let sheetState = "half";
-function isMobile() { return window.matchMedia("(max-width: 760px)").matches; }
-function updateSheetSummary(count) {
-  if (count === undefined) count = getFilteredStores().length;
-  sheetSummary.textContent = `${count} 間餐廳 · 上滑展開，下滑查看地圖`;
+
+function isMobile() {
+  return window.matchMedia("(max-width: 760px)").matches;
 }
+
+function updateSheetSummary(count) {
+  if (count === undefined) {
+    count = getFilteredStores().length;
+  }
+
+  sheetSummary.textContent =
+    `${count} 間餐廳 · 上滑展開，下滑查看地圖`;
+}
+
 function setSheetState(state) {
-  if (!["collapsed", "half", "expanded"].includes(state)) return;
+  if (!["collapsed", "half", "expanded"].includes(state)) {
+    return;
+  }
+
   sheetState = state;
-  sidebar.classList.remove("sheet-collapsed", "sheet-half", "sheet-expanded");
+
+  sidebar.classList.remove(
+    "sheet-collapsed",
+    "sheet-half",
+    "sheet-expanded"
+  );
+
   sidebar.classList.add("sheet-" + state);
-  sheetHandle.setAttribute("aria-expanded", String(state !== "collapsed"));
-  sheetIcon.textContent = state === "expanded" ? "⌄" : "⌃";
-  if (state === "collapsed" && sidebar.contains(document.activeElement) && document.activeElement !== sheetHandle) {
+
+  sheetHandle.setAttribute(
+    "aria-expanded",
+    String(state !== "collapsed")
+  );
+
+  sheetIcon.textContent =
+    state === "expanded" ? "⌄" : "⌃";
+
+  if (
+    state === "collapsed" &&
+    sidebar.contains(document.activeElement) &&
+    document.activeElement !== sheetHandle
+  ) {
     document.activeElement.blur();
   }
 }
+
 function cycleSheetState() {
   if (!isMobile()) return;
-  if (sheetState === "collapsed") setSheetState("half");
-  else if (sheetState === "half") setSheetState("expanded");
-  else setSheetState("collapsed");
+
+  if (sheetState === "collapsed") {
+    setSheetState("half");
+  } else if (sheetState === "half") {
+    setSheetState("expanded");
+  } else {
+    setSheetState("collapsed");
+  }
 }
 
-let dragStartY = 0, dragStartHeight = 0, dragActive = false, dragMoved = false;
+// 手機版拖曳
+let dragStartY = 0;
+let dragStartHeight = 0;
+let dragActive = false;
+let dragMoved = false;
+
 sheetHandle.addEventListener("pointerdown", event => {
   if (!isMobile()) return;
-  dragActive = true; dragMoved = false;
+
+  dragActive = true;
+  dragMoved = false;
   dragStartY = event.clientY;
   dragStartHeight = sidebar.getBoundingClientRect().height;
+
   sidebar.classList.add("sheet-dragging");
+
   sheetHandle.setPointerCapture(event.pointerId);
 });
+
 sheetHandle.addEventListener("pointermove", event => {
   if (!dragActive || !isMobile()) return;
+
   const delta = dragStartY - event.clientY;
-  if (Math.abs(delta) > 6) dragMoved = true;
+
+  if (Math.abs(delta) > 6) {
+    dragMoved = true;
+  }
+
   if (!dragMoved) return;
-  const nextHeight = Math.min(window.innerHeight * .95, Math.max(94, dragStartHeight + delta));
+
+  const nextHeight = Math.min(
+    window.innerHeight * .95,
+    Math.max(94, dragStartHeight + delta)
+  );
+
   sidebar.style.height = nextHeight + "px";
 });
+
 function finishSheetDrag(event) {
   if (!dragActive) return;
+
   dragActive = false;
   sidebar.classList.remove("sheet-dragging");
+
   const delta = dragStartY - event.clientY;
+
   sidebar.style.height = "";
-  if (!dragMoved) { cycleSheetState(); return; }
+
+  if (!dragMoved) {
+    cycleSheetState();
+    return;
+  }
+
   const vh = window.innerHeight;
   const finalHeight = dragStartHeight + delta;
+
   const options = [
     { state: "collapsed", height: 94 },
     { state: "half", height: vh * .75 },
     { state: "expanded", height: vh * .95 }
-  ].sort((a, b) => Math.abs(a.height - finalHeight) - Math.abs(b.height - finalHeight));
+  ].sort((a, b) =>
+    Math.abs(a.height - finalHeight) -
+    Math.abs(b.height - finalHeight)
+  );
+
   setSheetState(options[0].state);
 }
+
 sheetHandle.addEventListener("pointerup", finishSheetDrag);
+
 sheetHandle.addEventListener("pointercancel", () => {
-  dragActive = false; sidebar.classList.remove("sheet-dragging"); sidebar.style.height = ""; setSheetState(sheetState);
-});
-sheetHandle.addEventListener("keydown", event => {
-  if (!isMobile()) return;
-  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); cycleSheetState(); }
-  if (event.key === "ArrowUp") { event.preventDefault(); setSheetState(sheetState === "collapsed" ? "half" : "expanded"); }
-  if (event.key === "ArrowDown") { event.preventDefault(); setSheetState(sheetState === "expanded" ? "half" : "collapsed"); }
+  dragActive = false;
+  sidebar.classList.remove("sheet-dragging");
+  sidebar.style.height = "";
+  setSheetState(sheetState);
 });
 
-const mobileFilterToggle = document.getElementById("mobileFilterToggle");
-const mobileFilterLabel = document.getElementById("mobileFilterLabel");
-const listAreaForFilters = document.getElementById("listArea");
+sheetHandle.addEventListener("keydown", event => {
+  if (!isMobile()) return;
+
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    cycleSheetState();
+  }
+
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+
+    setSheetState(
+      sheetState === "collapsed" ? "half" : "expanded"
+    );
+  }
+
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+
+    setSheetState(
+      sheetState === "expanded" ? "half" : "collapsed"
+    );
+  }
+});
+
+// 手機版搜尋篩選面板
+const mobileFilterToggle =
+  document.getElementById("mobileFilterToggle");
+
+const mobileFilterLabel =
+  document.getElementById("mobileFilterLabel");
+
+const listAreaForFilters =
+  document.getElementById("listArea");
+
 let mobileFiltersCollapsed = false;
+
 function setMobileFiltersCollapsed(collapsed) {
   mobileFiltersCollapsed = collapsed;
-  sidebar.classList.toggle("filters-collapsed", collapsed);
-  mobileFilterToggle.setAttribute("aria-expanded", String(!collapsed));
-  mobileFilterLabel.textContent = collapsed ? "⌄ 展開搜尋與篩選" : "⌃ 收起搜尋與篩選";
+
+  sidebar.classList.toggle(
+    "filters-collapsed",
+    collapsed
+  );
+
+  mobileFilterToggle.setAttribute(
+    "aria-expanded",
+    String(!collapsed)
+  );
+
+  mobileFilterLabel.textContent = collapsed
+    ? "⌄ 展開搜尋與篩選"
+    : "⌃ 收起搜尋與篩選";
 }
-mobileFilterToggle.addEventListener("click", () => setMobileFiltersCollapsed(!mobileFiltersCollapsed));
+
+mobileFilterToggle.addEventListener("click", () => {
+  setMobileFiltersCollapsed(!mobileFiltersCollapsed);
+});
+
 let previousListScrollTop = 0;
+
 listAreaForFilters.addEventListener("scroll", () => {
-  if (!isMobile() || mobileFiltersCollapsed || sheetState === "collapsed") {
+  if (
+    !isMobile() ||
+    mobileFiltersCollapsed ||
+    sheetState === "collapsed"
+  ) {
     previousListScrollTop = listAreaForFilters.scrollTop;
     return;
   }
+
   const currentTop = listAreaForFilters.scrollTop;
-  if (currentTop > 12 && currentTop > previousListScrollTop) setMobileFiltersCollapsed(true);
+
+  if (
+    currentTop > 12 &&
+    currentTop > previousListScrollTop
+  ) {
+    setMobileFiltersCollapsed(true);
+  }
+
   previousListScrollTop = currentTop;
 }, { passive: true });
 
+// 啟動程式
 loadFavorites();
 loadTheme();
 applyTheme();
 createCategories();
 renderStores();
+
 setSheetState("half");
-setTimeout(() => map.invalidateSize(), 150);
-window.addEventListener("resize", () => map.invalidateSize());
+
+setTimeout(() => {
+  map.invalidateSize();
+}, 150);
+
+window.addEventListener("resize", () => {
+  map.invalidateSize();
+});
 </script>
 </body>
 </html>
